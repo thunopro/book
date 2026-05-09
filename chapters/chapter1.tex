@@ -1,0 +1,109 @@
+\chapter*{Chương 1 : Giới thiệu cơ bản về Lập trình thi đấu}
+
+Link video : URL ..... 
+Bạn có thể  coi lập trình thi đấu là lập trình, sau này mình sẽ gọi tắt là lập trình. Lập trình thi đấu là hiểu đơn giản, là một cuộc thi đấu, nhiều người thi với nhau, xem ai giải được nhiều điểm hơn. 
+Thông thường một bài lập trình thi đấu gồm 2 phần cơ bản là đề bài và input, output. 
+Là với mỗi bài, bạn phải lập trình ra một cái code, khi nhập input của đề vào, thì output nhận được phải giống output của đề bài. 
+
+Dưới đây là một ví dụ kinh điển nhất về một bài toán lập trình cơ bản:
+
+\begin{problembox}{Bài toán cơ bản: Tính tổng A + B}
+Cho hai số nguyên dương $A$ và $B$. Hãy tính và in ra tổng của hai số đó.
+
+\textbf{Đầu vào (Input):} Một dòng duy nhất chứa hai số nguyên dương $A$ và $B$ ($1 \le A, B \le 10^9$), cách nhau bởi một khoảng trắng.
+
+\textbf{Đầu ra (Output):} In ra một số nguyên duy nhất là kết quả của phép tính $A + B$.
+\end{problembox}
+
+\vspace{0.5cm}
+
+\begin{minipage}[t]{0.48\textwidth}
+\begin{iobox}{Input mẫu}
+5 7
+\end{iobox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{iobox}{Output mẫu}
+12
+\end{iobox}
+\end{minipage}
+
+\vspace{0.5cm}
+
+Và đây là đoạn code mẫu (bằng ngôn ngữ C++) để giải quyết bài toán trên :
+
+\begin{codebox}{Code mẫu (C++)}
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int A,B; 
+    cin >> A >> B;
+    cout << A + B;
+}
+\end{codebox}
+
+Ngôn ngữ được sử dụng để làm bài trên là C++, để hiểu đơn giản cin là để nhập 2 số A và B vào, cout là để in kết quả ra màn hình. 
+
+
+Đề lập trình được, ta cần một nơi để lập trình, mình lúc bắt đầu học thích sử dụng devC++ 5.11 hơn vì dễ dùng. 
+Các bạn có thể lên mạng tải, và code lại đoạn code trên là chạy ổn ngay. Khi chạy được chương trình đầu tiên thì mọi thứ sẽ trở lên dễ dàng hơn nhiều. 
+
+Về cơ bản thì lập trình nó chỉ biểu thị suy nghĩ của mình thành những dòng code, nó chỉ đặc biệt hơn bình thường là mình có thể cho máy tính làm nhiều phép tính với tư duy về vòng for 
+
+\begin{problembox}{Bài toán: Tính tổng dãy số}
+Cho số nguyên dương $n$ và một dãy gồm $n$ số nguyên $a_1, a_2, ..., a_n$. Hãy tính và in ra tổng của $n$ số đó.
+
+\textbf{Đầu vào (Input):} 
+\begin{itemize}
+    \item Dòng đầu tiên chứa số nguyên dương $n$ ($1 \le n \le 10^5$).
+    \item Dòng thứ hai chứa $n$ số nguyên $a_1, a_2, ..., a_n$ ($|a_i| \le 10^9$).
+\end{itemize}
+
+\textbf{Đầu ra (Output):} In ra một số nguyên duy nhất là tổng của $n$ số đã nhập.
+\end{problembox}
+
+\vspace{0.5cm}
+
+\begin{minipage}[t]{0.48\textwidth}
+\begin{iobox}{Input mẫu}
+3
+1 2 3
+\end{iobox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{iobox}{Output mẫu}
+6
+\end{iobox}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\begin{codebox}{Code mẫu (C++)}
+#include <bits/stdc++.h>
+using namespace std;
+int a[100009] ;
+int main() {
+    int n;
+    cin >> n;
+    int sum = 0; 
+    for ( int i = 1 ; i <= n ; i ++ )
+    {
+        cin >> a[i] ;
+        sum += a[i] ;
+    }
+    cout << sum;
+}
+\end{codebox}
+
+Có một thứ quan trọng mà bạn cần phải biết là thời gian. Mỗi phép tính máy tính thực hiện đều mất thời gian, và một giây máy tính phổ thông chạy được khoảng 3e8 phép tính. 
+Giả sử như bài toàn tính tổng các sô từ 1 đến n, với n = 1e9. Nếu bạn chỉ sử dụng vòng for cho i chạy từ 1 đến 1e9, thì máy tính mất khoảng 1e9 phép tính. 
+Sẽ chạy quá thời gian cho phép là 1 giây. Nhưng với công thức 1 + 2 + .. + n = n*(n+1)/2 thì máy tính chỉ mất 1 phép tính. Cho nên bạn phải khôn khéo trong việc giải bài toán. 
+
+Sau khi nắm được những thứ cơ bản trên bạn có thể bắt đầu luyện tập qua link:
+\url{https://lqdoj.edu.vn/problems/?order=-user_count}
+Theo mình thì bạn làm hết sạch trang đầu là ổn. 
+
+

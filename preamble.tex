@@ -1,0 +1,138 @@
+% ==========================================================
+% PREAMBLE - PHONG CÁCH SÁCH XUẤT BẢN HIỆN ĐẠI (FONT PALATINO)
+% ==========================================================
+
+% --- 1. NGÔN NGỮ VÀ FONT CHỮ ---
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T5]{fontenc}
+    \usepackage[vietnamese]{babel}
+\else
+    \usepackage{fontspec}
+    % Bỏ babel tiếng Việt ở đây vì máy bạn thiếu package này, gây lỗi treo terminal.
+\fi
+
+% SỬ DỤNG FONT PALATINO (Rất đẹp cho in ấn sách)
+\usepackage{mathpazo}
+\usepackage[scaled=.95]{helvet}
+\usepackage{courier}
+
+% --- 2. GÓI LỆNH CƠ BẢN ---
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{graphicx}
+\usepackage{indentfirst}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{listings, skins, breakable}
+
+% Cấu hình style chung cho code C++
+\lstdefinestyle{mycode}{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    stringstyle=\color{orange!80!black},
+    commentstyle=\color{green!60!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    breaklines=true,
+    tabsize=4,
+    showstringspaces=false
+}
+
+% Hộp đựng code
+\newtcblisting{codebox}[2][]{
+    arc=3pt,
+    outer arc=3pt,
+    colback=gray!5,
+    colframe=blue!60!black,
+    listing only,
+    title=#2,
+    fonttitle=\bfseries,
+    listing options={style=mycode, language=C++},
+    #1
+}
+
+% Hộp đựng đề bài
+\newtcolorbox{problembox}[1]{
+    colback=blue!2,
+    colframe=blue!40!black,
+    fonttitle=\bfseries,
+    title=#1,
+    arc=3pt,
+    boxrule=1pt,
+    drop shadow
+}
+
+% Hộp đựng Input/Output
+\newtcolorbox{iobox}[1]{
+    colback=white,
+    colframe=gray!60,
+    fonttitle=\bfseries\color{black},
+    colbacktitle=gray!15,
+    title=#1,
+    arc=2pt,
+    boxrule=0.5pt
+}
+
+\geometry{
+    a4paper,
+    left=3.5cm,   % Tăng lề trái để đóng gáy sách
+    right=2.5cm,
+    top=3cm,
+    bottom=3cm
+}
+
+\usepackage[explicit]{titlesec}
+
+% Định dạng tiêu đề chương
+\titleformat{\chapter}[block]
+  {\normalfont\huge\bfseries}
+  {\thechapter. }
+  {0pt}
+  {#1 \vspace{0.1cm} \hrule height 1pt} % Thu hẹp khoảng cách với thanh gạch còn 0.1cm
+
+% Lệnh quan trọng nhất để xóa khoảng trắng phía trên tiêu đề
+% Cấu trúc: \titlespacing{lệnh}{trái}{trên}{dưới}
+\titlespacing*{\chapter}{0pt}{-30pt}{20pt}
+\titlespacing*{name=\chapter,numberless}{0pt}{-30pt}{20pt}
+
+% Định dạng tiêu đề mục nhỏ (Section)
+\titleformat{\section}
+  {\normalfont\Large\bfseries}
+  {\thesection}
+  {1em}
+  {#1 \vspace{0.1cm} \hrule height 0.5pt}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+% --- 4. CĂN CHỈNH VĂN BẢN (MICROTYPOGRAPHY) ---
+\usepackage{microtype} % Giúp khoảng cách giữa các chữ cái mượt mà hơn, giảm lỗi xuống dòng
+
+% --- 5. ĐỊNH DẠNG DÒNG VÀ ĐOẠN VĂN ---
+\renewcommand{\baselinestretch}{1.25} % Giãn dòng vừa phải (Sách thường dùng 1.2 - 1.3)
+\setlength{\parskip}{0.6em}           % Khoảng cách giữa các đoạn
+\setlength{\parindent}{2em}         % Thụt đầu dòng rõ ràng hơn
+
+% --- 6. LIÊN KẾT ---
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+}
+
+% --- TỰ ĐỘNG ĐƯA CHAPTER* VÀO MỤC LỤC ---
+\let\oldchapter\chapter
+\RenewDocumentCommand{\chapter}{s o m}{%
+  \IfBooleanTF{#1}
+    {% Có dấu * (\chapter*)
+      \oldchapter*{#3}%
+      \addcontentsline{toc}{chapter}{#3}%
+    }
+    {% Không có dấu * (\chapter)
+      \IfNoValueTF{#2}
+        {\oldchapter{#3}}
+        {\oldchapter[#2]{#3}}%
+    }%
+}
