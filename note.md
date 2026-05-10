@@ -49,3 +49,7 @@ int main() {
 - Không tự ý thay đổi tên các môi trường (`problembox`, `iobox`, `codebox`).
 - Giữ nguyên khoảng cách `\vspace{0.5cm}` và cấu trúc chia cột `\begin{minipage}`.
 - Luôn sử dụng ngôn ngữ C++ làm mặc định cho phần `codebox` trừ khi User yêu cầu ngôn ngữ khác.
+
+## Quy tắc quan trọng nhất (Strict Rule)
+
+**Tuyệt đối giữ nguyên văn (Verbatim):** Khi User yêu cầu format lại một đoạn văn bản, AI chỉ được phép thêm các thẻ định dạng LaTeX (như `\section`, `\textbf`, `\texttt`, `\begin{itemize}`, ...) để trình bày đẹp hơn. **KHÔNG ĐƯỢC** tự ý thêm thắt, sửa đổi hoặc xóa bất kỳ từ ngữ nào trong nội dung gốc của User. Lời văn của User phải được giữ nguyên 100%.

@@ -8,15 +8,23 @@
     \usepackage[utf8]{inputenc}
     \usepackage[T5]{fontenc}
     \usepackage[vietnamese]{babel}
+    \usepackage{mathpazo}
+    \usepackage[scaled=.95]{helvet}
+    \usepackage{courier}
 \else
     \usepackage{fontspec}
-    % Bỏ babel tiếng Việt ở đây vì máy bạn thiếu package này, gây lỗi treo terminal.
+    \setmainfont{TeX Gyre Pagella}
+    \setsansfont{TeX Gyre Heros}[Scale=0.95]
+    \setmonofont{TeX Gyre Cursor}[Scale=0.9]
+    % Cấu hình thủ công cho tiếng Việt khi không dùng babel
+    \renewcommand{\contentsname}{Mục lục}
+    \renewcommand{\chaptername}{Chương}
+    \renewcommand{\appendixname}{Phụ lục}
+    \renewcommand{\bibname}{Tài liệu tham khảo}
+    \renewcommand{\indexname}{Chỉ mục}
 \fi
 
-% SỬ DỤNG FONT PALATINO (Rất đẹp cho in ấn sách)
-\usepackage{mathpazo}
-\usepackage[scaled=.95]{helvet}
-\usepackage{courier}
+\pagestyle{plain}
 
 % --- 2. GÓI LỆNH CƠ BẢN ---
 \usepackage{amsmath,amsfonts,amssymb}
@@ -33,9 +41,6 @@
     keywordstyle=\color{blue}\bfseries,
     stringstyle=\color{orange!80!black},
     commentstyle=\color{green!60!black},
-    numbers=left,
-    numberstyle=\tiny\color{gray},
-    stepnumber=1,
     breaklines=true,
     tabsize=4,
     showstringspaces=false
@@ -48,6 +53,7 @@
     colback=gray!5,
     colframe=blue!60!black,
     listing only,
+    breakable,            % Cho phép ngắt code sang trang mới
     title=#2,
     fonttitle=\bfseries,
     listing options={style=mycode, language=C++},

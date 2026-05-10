@@ -1,0 +1,69 @@
+\section{ Hiểu về các define cá nhân }
+
+Đây là những đoạn mã và define mình thường xuyên sử dụng trong lập trình thi đấu để giúp việc viết code trở nên nhanh chóng và thuận tiện hơn:
+
+\begin{codebox}{Bộ Define và Hàm tiện ích (C++)}
+#include <bits/stdc++.h>
+using namespace std; 
+#define int long long
+#define ll long long 
+#define pb push_back 
+#define fi first 
+#define se second 
+#define left id<<1
+#define right id<<1|1 
+#define re exit(0); 
+#define _lower(x) lower_bound(v.begin(),v.end(),x)-v.begin()+1 
+#define mid (l+r)/2
+#define all(x) x.begin(),x.end()
+#define TIME ( 1.0*clock() / CLOCKS_PER_SEC )
+const int mod = 1e9+7;
+const int INF = 1e9; 
+
+typedef vector<int> vi; 
+typedef pair<int,int> pii; 
+typedef vector<pii> vii; 
+
+template < typename T > void chkmin ( T &a , T b ) { if ( a > b ) a = b; } 
+template < typename T > void chkmax ( T &a , T b ) { if ( a < b ) a = b; } 
+
+void add ( int &a , int b ) 
+{
+    a += b; 
+    if ( a >= mod ) a -= mod; 
+    if ( a < 0 ) a += mod; 
+}
+
+int _pow ( int a , int n ) 
+{
+    if ( n == 0 ) return 1; 
+    int res = _pow (a,n/2); 
+    if ( n % 2 ) return 1ll*res*res%mod*a%mod; 
+    else return 1ll*res*res%mod; 
+}
+#define maxn 200009
+
+signed main () 
+{
+    ios_base::sync_with_stdio(0); 
+    cin.tie(0); cout.tie(0); 
+    
+    return 0;
+}
+\end{codebox}
+
+\textit{Define} hiểu trong tiếng Anh là định nghĩa, hiểu rất đơn giản là \texttt{fi} sẽ là viết tắt của \texttt{first}, mục đích là để code ngắn hơn, nhanh hơn. 
+
+Những thứ như \texttt{first}, \texttt{second} rất hay được sử dụng. Trong template kia là kinh nghiệm của mình đúc kết lại, \textit{define} không chỉ giúp làm code ngắn hơn mà còn có thể làm nó dễ hiểu hơn. 
+
+Như trong \textit{define} mình có sử dụng \texttt{left} thay cho \texttt{id<<1}, là để làm nó tiện hơn trong bài toán \textit{Segment Tree}, thuật toán rất hay được sử dụng, cũng như các \textit{define} khác dần dần bạn sẽ hiểu thêm. 
+
+Đặc biệt \textit{define} \texttt{re exit(0);} rất hữu dụng với mình, khi code bạn thường chạy sai rất nhiều, bạn phải \textit{debug}, và cách tốt khi \textit{debug} là in kết quả từng biến ra xem có đúng với việc mình tính tay không, xem có vấn đề gì không, thì \texttt{exit(0);} là một cách rất tuyệt vời, nó dừng chương trình ngay lập tức. 
+
+Còn \texttt{typedef} hiểu đơn giản nó là \textit{define} nhưng mà viết theo chiều ngược lại, mình không biết tại sao mình lại viết như vậy, mình học từ code của một anh khác. 
+
+Tiếp theo template \texttt{chkmin}, \texttt{chkmax}, là để thay vì mình phải viết \texttt{a = min(a, b)}, mình sẽ viết \texttt{chkmin(a, b)}, nói chung cũng tiết kiệm được kha khá code, đặc biệt khi biến \texttt{a} rất dài, còn loại biến là \texttt{T} thì đơn giản, dòng code đó giúp mình tránh việc lỗi không đồng bộ dữ liệu giữa hai biến. 
+
+Hàm \texttt{add} rất hữu dụng, để luôn luôn không sai \textit{mod}, bị tràn số khi tính. Tiếp theo là hàm \texttt{\_pow}, đơn giản nó hay được dùng nên mình thêm vào thôi. Còn \textit{define} \texttt{maxn} là để khởi tạo kích thước mảng. 
+
+Dòng lệnh \texttt{ios\_base::sync\_with\_stdio(0); cin.tie(0); cout.tie(0);} làm cho khả năng đọc dữ liệu nhanh hơn, luôn phải sử dụng. Do mình \textit{define} \texttt{int long long}, là mình không cần phải quan tâm đến sự khác biệt của \texttt{int} và \texttt{long long} nữa, nên mình phải code là \texttt{signed main()}, chứ không phải \texttt{int main()}.

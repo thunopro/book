@@ -1,0 +1,12 @@
+\section{ Các lỗi cơ bản }
+Trong lập trình có một số lỗi sau như : \textbf{Wrong Answer}, \textbf{Runtime Error}, \textbf{Time Limit Exceed}, \textbf{Memory Limit Exceeded}. 
+
+\begin{itemize}
+    \item \textbf{Wrong answer} : là khi bạn lập trình ra kết quả sai, ví dụ bài yêu cầu tính tổng các số từ 1 đến 100, nếu ra 5050 là đúng, còn ra 5051 là sai. 
+    \item \textbf{Runtime Error} : là khi bạn truy cập vào phần bộ nhớ không đúng, giả sử mảng bạn khai báo chỉ 100 phần tử mà bạn truy cập vào phần tử thứ 101 sẽ bị gây ra lỗi. Nó có nhiều lỗi gây ra RTE, tiêu biểu như là việc chia cho 0, hoặc nhưng thứ tương tự. Khi bạn run, nếu chương trình của bạn dừng đột ngột thì có thể là bạn đã bị lỗi này.
+    \item \textbf{Time Limit Exceed} : là khi code của bạn chạy lâu hơn so với thời gian quy định. Khi bạn run nếu đợi lâu mà máy tính chưa chạy xong thì có thể bạn bị loop vào một vòng lặp vô hạn. 
+\end{itemize}
+
+Trong các lỗi thì lỗi RTE là lỗi nguy hiểm nhất, vì TLE bạn có thể ước lượng được trước code của mình chạy trong bao lâu, WA thì nó là tính đúng đắn của code bạn. Còn RTE thì nó đôi lúc xảy ra ở những tình huống mình không ngờ tới, như các lỗi không đảm bảo biến đó khác 0, hay truy cập vào phần tử không có. 
+
+Để xử lý được cái này, bạn phải có nhiều kinh nghiệm. Dần dần trong quá trình học bạn sẽ rút ra được. Còn đây là kinh nghiệm của mình, mình luôn define mảng là \texttt{1xxxx9}, dư hẳn ra 9 phần tử để an toàn, khi code mình rất hay để ý các giới hạn biên, giá trị biên của biến. 
