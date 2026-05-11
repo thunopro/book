@@ -7,5 +7,5 @@
 \contentsline {section}{\numberline {0.3} Các lỗi cơ bản }{6}{section.0.3}%
 \contentsline {section}{\numberline {0.4} Lời khuyên khi bắt đầu học}{7}{section.0.4}%
 \contentsline {chapter}{Chương 2: Các thuật toán quan trọng }{8}{chapter*.5}%
-\contentsline {section}{\numberline {0.5}Giới thiệu về Quy hoạch động}{8}{section.0.5}%
-\contentsline {section}{\numberline {0.6} Tư duy về tối ưu độ phức tạp }{12}{section.0.6}%
+\contentsline {section}{Giới thiệu về Quy hoạch động}{8}{section*.6}%
+\contentsline {section}{Tư duy về tối ưu độ phức tạp}{12}{lstnumber.-6.24}%
