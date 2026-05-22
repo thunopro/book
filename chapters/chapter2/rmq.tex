@@ -1,0 +1,82 @@
+\phantomsection
+\addcontentsline{toc}{section}{RMQ - Sparse Table}
+\section*{ RMQ - Sparse Table }
+
+RMQ là viết tắt của range minimum query, nghĩa là truy vấn tìm giá trị nhỏ nhất của một đoạn. Bài toán gốc của bài này được phát biểu như sau : 
+
+\begin{problembox}{Bài toán: Range Minimum Query (RMQ)}
+Cho một dãy số nguyên $A$ gồm $N$ phần tử. Có $Q$ truy vấn, mỗi truy vấn yêu cầu tìm giá trị nhỏ nhất trong đoạn từ chỉ số $L$ đến chỉ số $R$.
+
+\textbf{Input:} \\
+- Dòng 1: Chứa hai số nguyên $N$ và $Q$ ($1 \le N, Q \le 10^5$). \\
+- Dòng 2: Chứa $N$ số nguyên $A_1, A_2, ..., A_N$ ($|A_i| \le 10^9$). \\
+- $Q$ dòng tiếp theo: Mỗi dòng chứa hai số nguyên $L$ và $R$ ($1 \le L \le R \le N$).
+
+
+\textbf{Output:} 
+Với mỗi truy vấn, in ra giá trị nhỏ nhất trong đoạn $[L, R]$ trên một dòng.
+\end{problembox}
+
+\vspace{0.5cm}
+
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Input}
+5 2
+1 5 2 4 3
+1 3
+2 5
+\end{iobox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Output}
+1
+2
+\end{iobox}
+\end{minipage}
+
+\vspace{0.5cm}
+
+Bài này bạn gọi mảng L[i][j] là giá trị nhỏ nhất từ vị trí $i$ đến $i + 2^j - 1$
+Ta có công thức quy hoạch động là :
+\begin{equation}
+    L[i][j] = \min(L[i][j-1],L[i+(1<<(j-1))][j-1]) 
+\end{equation}
+Từ mảng này để lấy min của một đoạn l-r thì đơn giản, ta tìm x là số lớn nhất thỏa mãn $2^x \le r-l+1$. 
+Khi đó đáp án sẽ là $L[l][x] \min L[r - 2^x + 1][x]$. 
+
+\begin{codebox}{Code mẫu Sparse Table}
+#include <bits/stdc++.h>
+using namespace std;
+
+#define maxn 20009 
+int n, nq ; 
+int a [maxn] ; 
+int L [maxn][20] ; 
+
+int get ( int l , int r ) 
+{
+    int x = __lg(r-l+1) ; 
+    return min(L[l][x], L[r-(1<<x)+1][x]) ;
+}
+int main() {
+    cin >> n >> nq ; 
+    for ( int i = 1 ; i <= n ; i ++ ) cin >> a [i] ; 
+    for ( int i = 1 ; i <= n ; i ++ ) L [i][0] = a [i] ; 
+    for ( int j = 1 ; j <= __lg(n) ; j ++ ) 
+    {
+        for ( int i = 1 ; i <= n - (1<<j) + 1 ; i ++ ) 
+        {
+            L [i][j] = min (L[i][j-1],L[i+(1<<(j-1))][j-1]) ; 
+        }
+    }
+    while ( nq -- ) 
+    {
+        int l , r ; cin >> l >> r ; 
+        cout << get(l,r) << "\n" ;
+    }
+    return 0;
+}
+\end{codebox}
+
+Sau đây là link bài tập. 

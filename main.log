@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.22.0 (TeX Live 2025/Debian)  (format=lualatex 2026.4.18)  10 MAY 2026 23:55
+This is LuaHBTeX, Version 1.22.0 (TeX Live 2025/Debian)  (format=lualatex 2026.4.18)  15 MAY 2026 00:58
  restricted system commands enabled.
 **main.tex
 (./main.tex
@@ -8,36 +8,50 @@ Lua module: luaotfload 2024-12-03 v3.29 Lua based OpenType font support
 Lua module: lualibs 2023-07-13 v2.76 ConTeXt Lua standard libraries.
 Lua module: lualibs-extended 2023-07-13 v2.76 ConTeXt Lua libraries -- extended 
 collection.
-luaotfload | conf : Root cache directory is "/home/luongminhthu/.texlive2025/tex
-mf-var/luatex-cache/generic/names".
-luaotfload | init : Loading fontloader "fontloader-2023-12-28.lua" from kpse-res
-olved path "/usr/share/texlive/texmf-dist/tex/luatex/luaotfload/fontloader-2023-
-12-28.lua".
-Lua-only attribute luaotfload@noligature = 1
-luaotfload | init : Context OpenType loader version 3.134
-Inserting `luaotfload.node_processor' in `pre_linebreak_filter'.
-Inserting `luaotfload.node_processor' in `hpack_filter'.
-Inserting `luaotfload.glyph_stream' in `glyph_stream_provider'.
-Inserting `luaotfload.define_font' in `define_font'.
-Lua-only attribute luaotfload_color_attribute = 2
-luaotfload | conf : Root cache directory is "/home/luongminhthu/.texlive2025/tex
-mf-var/luatex-cache/generic/names".
-Inserting `luaotfload.harf.strip_prefix' in `find_opentype_file'.
-Inserting `luaotfload.harf.strip_prefix' in `find_truetype_file'.
-Removing  `luaotfload.glyph_stream' from `glyph_stream_provider'.
-Inserting `luaotfload.harf.glyphstream' in `glyph_stream_provider'.
-Inserting `luaotfload.harf.finalize_vlist' in `post_linebreak_filter'.
-Inserting `luaotfload.harf.finalize_hlist' in `hpack_filter'.
-Inserting `luaotfload.cleanup_files' in `wrapup_run'.
-Inserting `luaotfload.harf.finalize_unicode' in `finish_pdffile'.
-Inserting `luaotfload.glyphinfo' in `glyph_info'.
-Lua-only attribute luaotfload.letterspace_done = 3
-Inserting `luaotfload.aux.set_sscale_dimens' in `luaotfload.patch_font'.
-Inserting `luaotfload.aux.set_font_index' in `luaotfload.patch_font'.
-Inserting `luaotfload.aux.patch_cambria_domh' in `luaotfload.patch_font'.
-Inserting `luaotfload.aux.fixup_fontdata' in `luaotfload.patch_font_unsafe'.
-Inserting `luaotfload.aux.set_capheight' in `luaotfload.patch_font'.
-Inserting `luaotfload.aux.set_xheight' in `luaotfload.patch_font'.
+luaotfload | load : FATAL ERROR
+luaotfload | load :   × Failed to load "fontloader" module "basics-gen".
+luaotfload | load :   × Error message:
+luaotfload | load :     × "...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-i
+nit.lua:301: system : no writeable cache path, quiting"....ive/texmf-dist/tex/lu
+atex/luaotfload/luaotfload-init.lua:301: system : no writeable cache path, quiti
+ng
+stack traceback:
+	[C]: in function 'error'
+	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:301: in function 'o
+s.exit'
+	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:203: in local 'load
+_fontloader_module'
+	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:303: in upvalue 'in
+it_main'
+	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:590: in function 'l
+uaotfload-init.lua'
+	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:322: in field 'main
+'
+	[\directlua]:1: in main chunk.
+<everyjob> ...string \\encodingdefault{OT1}')end }
+                                                  \let \f@encoding \encoding...
+l.1 
+    \documentclass[12pt,a4paper,oneside]{book}
+? 
+! Emergency stop.
+<everyjob> ...string \\encodingdefault{OT1}')end }
+                                                  \let \f@encoding \encoding...
+l.1 
+    \documentclass[12pt,a4paper,oneside]{book}
+End of file on the terminal!
+
+
+
+Here is how much of LuaTeX's memory you used:
+ 7 strings out of 476076
+ 100000,460012 words of node,token memory allocated 275 words of node memory still in use:
+   1 hlist, 1 dir, 39 glue_spec nodes
+   avail lists: 2:12,3:3,4:1
+ 22567 multiletter control sequences out of 65536+600000
+ 14 fonts using 591679 bytes
+ 5i,0n,0p,52b,15s stack positions out of 10000i,1000n,20000p,200000b,200000s
+!  ==> Fatal error occurred, no output PDF file produced!
+load.aux.set_xheight' in `luaotfload.patch_font'.
 Inserting `luaotfload.rewrite_fontname' in `luaotfload.patch_font'.
 Inserting `tracingstacklevels' in `input_level_string'. (/usr/share/texlive/tex
 mf-dist/tex/latex/base/book.cls
@@ -965,7 +979,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip57
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 129.
+Package hyperref Info: Option `colorlinks' set `true' on input line 136.
 )
 (./main.aux (./chapters/cover.aux) (./chapters/intro.aux)
 (./chapters/intro_myself.aux) (./chapters/chapter1.aux)
@@ -2093,7 +2107,7 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman
 
 
 
-]
+] [8]
 \openout2 = chapters/chapter1.aux
 
 (./chapters/chapter1.tex (./chapters/chapter1/intro.tex
@@ -2172,12 +2186,25 @@ Package microtype Info: Character `⁺' is missing
 Package microtype Info: Character `⁻' is missing
 (microtype)             in font `TU/TeXGyrePagella(0)/b/n/17.28'.
 (microtype)             Ignoring protrusion settings for this character.
+\g__tcobox_out_iow=\write6
 
-Overfull \hbox (8.92468pt too wide) in paragraph at lines 19--30
+\openout6 = main.listing
+LaTeX Font Info:    Font shape `TU/TeXGyreCursor(0)/m/n' will be
+(Font)              scaled to size 10.79993pt on input line 24.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `TeXGyreCursor' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Font shape `TU/TeXGyreCursor(0)/m/n' will be
+(Font)              scaled to size 9.85492pt on input line 24.
+ (./main.listing)
+\openout6 = main.listing
+
+(./main.listing)
+Overfull \hbox (8.92468pt too wide) in paragraph at lines 21--32
 [][]  [] 
  []
 
-\g__tcobox_out_iow=\write6
 
 \openout6 = main.listing
 (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
@@ -2188,16 +2215,7 @@ File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
 (/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty
 File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
-)
-LaTeX Font Info:    Font shape `TU/TeXGyreCursor(0)/m/n' will be
-(Font)              scaled to size 10.79993pt on input line 44.
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `TeXGyreCursor' (encoding: TU).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
-LaTeX Font Info:    Font shape `TU/TeXGyreCursor(0)/m/n' will be
-(Font)              scaled to size 9.85492pt on input line 44.
- (./main.listing
+) (./main.listing
 LaTeX Font Info:    Font shape `TU/TeXGyreCursor(0)/b/n' will be
 (Font)              scaled to size 9.85492pt on input line 1.
 ) [1
@@ -2205,16 +2223,20 @@ LaTeX Font Info:    Font shape `TU/TeXGyreCursor(0)/b/n' will be
 
 
 ]
-Overfull \hbox (8.92468pt too wide) in paragraph at lines 68--80
+\openout6 = main.listing
+ (./main.listing)
+\openout6 = main.listing
+ (./main.listing)
+Overfull \hbox (8.92468pt too wide) in paragraph at lines 70--82
 [][]  [] 
  []
 
 
 \openout6 = main.listing
-(./main.listing) [2]) (./chapters/chapter1/defines.tex
+(./main.listing) [2]) [3] (./chapters/chapter1/complex.tex) [4]
+(./chapters/chapter1/defines.tex
 \openout6 = main.listing
- (./main.listing)
-[3] [4]
+ (./main.listing) [5]
 Package microtype Info: Character `‥' is missing
 (microtype)             in font `TU/TeXGyrePagella(0)/m/it/12'.
 (microtype)             Ignoring protrusion settings for this character.
@@ -2281,85 +2303,189 @@ Package microtype Info: Character `⁺' is missing
 Package microtype Info: Character `⁻' is missing
 (microtype)             in font `TU/TeXGyrePagella(0)/m/it/12'.
 (microtype)             Ignoring protrusion settings for this character.
-)
-Overfull \hbox (0.83186pt too wide) in paragraph at lines 69--6
+ [6])
+Overfull \hbox (0.83186pt too wide) in paragraph at lines 71--10
 []\TU/TeXGyrePagella(0)/m/n/12 Dòng lệnh \TU/TeXGyreCursor(0)/m/n/12 ios_base
 ::sync_with_stdio(0); cin.tie(0); cout.tie(0);
  []
 
-[5] (./chapters/chapter1/errors.tex) (./chapters/chapter1/start.tex [6]))
-[7]
+[7] (./chapters/chapter1/errors.tex) [8] (./chapters/chapter1/start.tex))
+[9]
 \openout2 = chapters/chapter2.aux
  (./chapters/chapter2.tex (./chapters/chapter2/intro_dp.tex
-
-Package hyperref Warning: The anchor of a bookmark and its parent's must not
-(hyperref)                be the same. Added a new anchor on input line 2.
+\openout6 = main.listing
+ (./main.listing)
+\openout6 = main.listing
+ (./main.listing)
+Overfull \hbox (8.92468pt too wide) in paragraph at lines 19--30
+[][]  [] 
+ []
 
 
 \openout6 = main.listing
-(./main.listing) [8
+(./main.listing) [10
 
 
 
 
 ]
-Overfull \hbox (8.92468pt too wide) in paragraph at lines 63--75
+\openout6 = main.listing
+ (./main.listing)
+\openout6 = main.listing
+ (./main.listing)
+Overfull \hbox (8.92468pt too wide) in paragraph at lines 76--88
+[][]  [] 
+ []
+
+[11]
+\openout6 = main.listing
+ (./main.listing) [12]
+\openout6 = main.listing
+ (./main.listing)
+\openout6 = main.listing
+ (./main.listing)
+Overfull \hbox (8.92468pt too wide) in paragraph at lines 133--145
 [][]  [] 
  []
 
 
 \openout6 = main.listing
-(./main.listing) [9] [10]
-Overfull \hbox (8.92468pt too wide) in paragraph at lines 122--134
+(./main.listing) [13]) [14] (./chapters/chapter2/optimization.tex
+\openout6 = main.listing
+
+(./main.listing)
+\openout6 = main.listing
+ (./main.listing)
+Overfull \hbox (8.92468pt too wide) in paragraph at lines 19--31
 [][]  [] 
  []
 
 
 \openout6 = main.listing
-(./main.listing) [11]) (./chapters/chapter2/optimization.tex
-Overfull \hbox (8.92468pt too wide) in paragraph at lines 20--32
+(./main.listing) [15]
+\openout6 = main.listing
+ (./main.listing) [16]) [17]
+(./chapters/chapter2/binary_search.tex
+\openout6 = main.listing
+ (./main.listing)
+\openout6 = main.listing
+ (./main.listing)
+[18]
+\openout6 = main.listing
+ (./main.listing)
+\openout6 = main.listing
+ (./main.listing)
+Overfull \hbox (8.92468pt too wide) in paragraph at lines 52--64
 [][]  [] 
  []
 
-[12]
+
 \openout6 = main.listing
- (./main.listing) [13]
+(./main.listing) [19]) [20] (./chapters/chapter2/share.tex) [21]
+(./chapters/chapter2/rmq.tex
 \openout6 = main.listing
- (./main.listing) [14])) [15] (./main.aux
-(./chapters/cover.aux) (./chapters/intro.aux) (./chapters/intro_myself.aux)
-(./chapters/chapter1.aux) (./chapters/chapter2.aux))
+ (./main.listing)
+\openout6 = main.listing
+ (./main.listing)
+Overfull \hbox (8.92468pt too wide) in paragraph at lines 22--37
+[][]  [] 
+ []
+
+
+\openout6 = main.listing
+(./main.listing) [22]) [23] (./chapters/chapter2/lca.tex
+\openout6 = main.listing
+ (./main.listing)
+\openout6 = main.listing
+
+(./main.listing)
+Overfull \hbox (8.92468pt too wide) in paragraph at lines 22--39
+[][]  [] 
+ []
+
+
+\openout6 = main.listing
+(./main.listing) [24] [25]) [26] (./chapters/chapter2/dfs-bfs.tex
+\openout6 = main.listing
+
+(./main.listing)
+\openout6 = main.listing
+ (./main.listing) [27]) [28] (./chapters/chapter2/dsu.tex
+Underfull \hbox (badness 10000) in paragraph at lines 5--8
+
+ []
+
+
+\openout6 = main.listing
+(./main.listing)
+\openout6 = main.listing
+ (./main.listing)
+Overfull \hbox (8.92468pt too wide) in paragraph at lines 25--43
+[][]  [] 
+ []
+
+
+\openout6 = main.listing
+(./main.listing) [29]) [30] (./chapters/chapter2/segment_tree.tex
+\openout6 = main.listing
+
+(./main.listing)
+\openout6 = main.listing
+ (./main.listing)
+Overfull \hbox (8.92468pt too wide) in paragraph at lines 23--39
+[][]  [] 
+ []
+
+
+\openout6 = main.listing
+(./main.listing) [31] [32]) [33] (./chapters/chapter2/bit.tex
+\openout6 = main.listing
+ (./main.listing)
+\openout6 = main.listing
+
+(./main.listing)
+Overfull \hbox (8.92468pt too wide) in paragraph at lines 23--41
+[][]  [] 
+ []
+
+
+\openout6 = main.listing
+(./main.listing) [34]) [35] (./chapters/chapter2/hash.tex
+\openout6 = main.listing
+ (./main.listing)
+\openout6 = main.listing
+
+(./main.listing)
+Overfull \hbox (8.92468pt too wide) in paragraph at lines 20--37
+[][]  [] 
+ []
+
+
+\openout6 = main.listing
+(./main.listing) [36])) [37] (./main.aux (./chapters/cover.aux)
+(./chapters/intro.aux) (./chapters/intro_myself.aux) (./chapters/chapter1.aux)
+(./chapters/chapter2.aux))
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
-
-
-Package rerunfilecheck Warning: File `main.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `main.out':
-(rerunfilecheck)             Before: 0631281356FCFBD9418C84EA14688ED1;2229
-(rerunfilecheck)             After:  BEF77B10238A3B1FB6AA9377C44E223A;2216.
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: BA02289D292E2A97B4AE63A8AD45D678;4059.
 )
 
 Here is how much of LuaTeX's memory you used:
- 31734 strings out of 476076
- 382259,1648299 words of node,token memory allocated
- 579 words of node memory still in use:
-   7 hlist, 2 vlist, 2 rule, 1 local_par, 4 glue, 4 kern, 1 penalty, 3 glyph, 11
- attribute, 56 glue_spec, 11 attribute_list, 4 write nodes
-   avail lists: 2:5944,3:749,4:293,5:8660,6:91,7:15249,8:54,9:17698,10:47,11:887
-
- 53063 multiletter control sequences out of 65536+600000
+ 32697 strings out of 476076
+ 477847,1648299 words of node,token memory allocated
+ 599 words of node memory still in use:
+   7 hlist, 2 vlist, 2 rule, 1 local_par, 4 glue, 4 kern, 1 penalty, 1 margin_ke
+rn, 3 glyph, 15 attribute, 56 glue_spec, 15 attribute_list, 4 write nodes
+   avail lists: 1:5,2:6783,3:859,4:290,5:9911,6:103,7:19159,8:54,9:20165,10:51,1
+1:1020
+ 53260 multiletter control sequences out of 65536+600000
  81 fonts using 11946287 bytes
- 103i,7n,107p,1011b,1156s stack positions out of 10000i,1000n,20000p,200000b,200000s
-
-warning  (pdf backend): unreferenced destination with name 'section.0.6'
-
-warning  (pdf backend): unreferenced destination with name 'section.0.5'
-</usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf></usr
-/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-bold.otf></usr/share/t
+ 103i,7n,107p,1011b,1154s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-bold.otf></usr/sh
+are/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf></usr/share/t
 exmf/fonts/opentype/public/tex-gyre/texgyrepagella-italic.otf></usr/share/texmf/
 fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf></usr/share/texmf/fonts/o
 pentype/public/tex-gyre/texgyrepagella-regular.otf></usr/share/texlive/texmf-dis
@@ -2369,10 +2495,10 @@ ublic/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
 sfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/c
 m/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pf
 b></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on main.pdf (23 pages, 161706 bytes).
+Output written on main.pdf (46 pages, 226302 bytes).
 
-PDF statistics: 432 PDF objects out of 1000 (max. 8388607)
- 381 compressed objects within 4 object streams
- 227 named destinations out of 1000 (max. 131072)
- 104 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 1011 PDF objects out of 1200 (max. 8388607)
+ 931 compressed objects within 10 object streams
+ 674 named destinations out of 1000 (max. 131072)
+ 184 words of extra memory for PDF output out of 10000 (max. 100000000)
 

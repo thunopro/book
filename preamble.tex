@@ -71,15 +71,22 @@
     drop shadow
 }
 
-% Hộp đựng Input/Output
-\newtcolorbox{iobox}[1]{
-    colback=white,
-    colframe=gray!60,
+% Hộp đựng Input/Output (Đã cải tiến bảo toàn xuống dòng)
+\newtcblisting{iobox}[1]{
+    colback=gray!5,
+    colframe=gray!40,
     fonttitle=\bfseries\color{black},
     colbacktitle=gray!15,
     title=#1,
     arc=2pt,
-    boxrule=0.5pt
+    boxrule=0.5pt,
+    left=5pt,
+    right=5pt,
+    top=5pt,
+    bottom=5pt,
+    box align=top,
+    listing only,
+    listing options={basicstyle=\ttfamily\small, breaklines=true, tabsize=4}
 }
 
 \geometry{
@@ -141,4 +148,10 @@
         {\oldchapter{#3}}
         {\oldchapter[#2]{#3}}%
     }%
+}
+
+% --- 7. TÙY CHỈNH CHO CÁC MODULE KIẾN THỨC ---
+\newcommand{\importknowledge}[1]{
+    \newpage
+    \input{#1}
 }

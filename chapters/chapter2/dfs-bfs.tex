@@ -1,0 +1,39 @@
+\phantomsection
+\addcontentsline{toc}{section}{Các thuật toán duyệt đồ thị cơ bản: DFS và BFS}
+\section*{ DFS và BFS }
+
+Duyệt đồ thị là một trong những nền tảng quan trọng nhất trong lập trình thuật toán. Hai thuật toán phổ biến nhất là DFS (Depth-First Search - Duyệt theo chiều sâu) và BFS (Breadth-First Search - Duyệt theo chiều rộng).
+
+DFS là thuật toán duyệt theo chiều sâu nghĩa là nó đâm sâu vào một nhánh, rồi mới sang nhánh khác. 
+\begin{codebox}{Code mẫu DFS}
+vi adjList [maxn] ; 
+bool visited[maxn] ; 
+void dfs(int u) {
+    visited[u] = true;
+    for (int v : adj[u]) {
+        if (!visited[v]) {
+            dfs(v);
+        }
+    }
+}
+\end{codebox}
+
+BFS là thuật toán duyệt theo chiều rộng nghĩa là nó đi rộng sang hết, rồi nó mới đi sâu. 
+\begin{codebox}{Code mẫu BFS}
+void bfs(int start) {
+    queue<int> q;
+    q.push(start);
+    visited[start] = true;
+    
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        for (int v : adj[u]) {
+            if (!visited[v]) {
+                visited[v] = true;
+                q.push(v);
+            }
+        }
+    }
+}
+\end{codebox}

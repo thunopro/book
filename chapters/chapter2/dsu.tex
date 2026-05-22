@@ -1,0 +1,82 @@
+\phantomsection
+\addcontentsline{toc}{section}{Disjoint Set Union (DSU)}
+\section*{ Disjoint Set Union (DSU) }
+
+DSU là thuật toán để quản lý các tập hợp rời rạc. DSU bao gồm 2 thao tác chính là:\\
+Thao tác hợp nhất hai tập hợp (union)\\
+Thao tác tìm tập hợp (find)\\
+
+\begin{problembox}{Bài toán: Kiểm tra liên thông và hợp nhất}
+Cho $N$ phần tử, ban đầu mỗi phần tử nằm trong một tập hợp riêng biệt. Có $Q$ truy vấn thuộc hai loại:
+- Loại 1: Hợp nhất tập hợp chứa phần tử $u$ và tập hợp chứa phần tử $v$.
+- Loại 2: Kiểm tra xem hai phần tử $u$ và $v$ có đang thuộc cùng một tập hợp hay không.
+
+\textbf{Input:} \\
+- Dòng 1: Chứa hai số nguyên $N$ và $Q$ ($1 \le N, Q \le 10^5$). \\
+- $Q$ dòng tiếp theo: Mỗi dòng chứa ba số nguyên $type, u, v$ ($1 \le type \le 2, 1 \le u, v \le N$).
+
+
+\textbf{Output:} \\
+- Với mỗi truy vấn loại 2, in ra "YES" nếu $u$ và $v$ cùng thuộc một tập hợp, ngược lại in ra "NO".
+\end{problembox}
+
+\vspace{0.5cm}
+
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Input}
+5 5
+1 1 2
+2 1 2
+1 2 3
+2 1 3
+2 1 4
+\end{iobox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Output}
+YES
+YES
+NO
+\end{iobox}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\begin{codebox}{Code mẫu DSU cơ bản}
+#include <bits/stdc++.h>
+using namespace std;
+
+#define maxn 100005
+int par[maxn] , sz[maxn];
+
+int find ( int u ) 
+{
+    return (u == par[u]) ? u : par[u] = find(par[u]) ;
+}
+
+void uni(int u, int v) {
+    if ((u=find(u)) == (v=find(v))) return ; 
+    if ( sz[u] < sz[v] ) swap (u,v) ;
+    par[v] = u ;
+    sz[u] += sz[v] ;
+}
+
+int main() {
+    int n, q;
+    cin >> n >> q;
+    for ( int i = 1 ; i <= n ; i ++ ) par [i] = i , sz [i] = 1 ; 
+    while ( q -- ) 
+    {
+        int type , u , v ;
+        cin >> type >> u >> v ; 
+        if ( type == 1 ) uni(u,v) ; 
+        else 
+        {
+            if ( find(u) == find(v) ) cout << "YES\n" ; 
+            else cout << "NO\n" ;
+        } 
+    }
+    return 0;
+}
+\end{codebox}

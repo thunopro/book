@@ -1,4 +1,6 @@
-\section{ Giới thiệu }
+\phantomsection
+\addcontentsline{toc}{section}{Giới thiệu}
+\section*{Giới thiệu}
 Link video : URL ..... 
 Bạn có thể  coi lập trình thi đấu là lập trình, sau này mình sẽ gọi tắt là lập trình. Lập trình thi đấu là hiểu đơn giản, là một cuộc thi đấu, nhiều người thi với nhau, xem ai giải được nhiều điểm hơn. 
 Thông thường một bài lập trình thi đấu gồm 2 phần cơ bản là đề bài và input, output. 
@@ -9,21 +11,21 @@ Dưới đây là một ví dụ kinh điển nhất về một bài toán lập
 \begin{problembox}{Bài toán cơ bản: Tính tổng A + B}
 Cho hai số nguyên dương $A$ và $B$. Hãy tính và in ra tổng của hai số đó.
 
-\textbf{Đầu vào (Input):} Một dòng duy nhất chứa hai số nguyên dương $A$ và $B$ ($1 \le A, B \le 10^9$), cách nhau bởi một khoảng trắng.
+\textbf{Input:} Một dòng duy nhất chứa hai số nguyên dương $A$ và $B$ ($1 \le A, B \le 10^9$), cách nhau bởi một khoảng trắng.
 
-\textbf{Đầu ra (Output):} In ra một số nguyên duy nhất là kết quả của phép tính $A + B$.
+\textbf{Output:} In ra một số nguyên duy nhất là kết quả của phép tính $A + B$.
 \end{problembox}
 
 \vspace{0.5cm}
 
 \begin{minipage}[t]{0.48\textwidth}
-\begin{iobox}{Input mẫu}
+\begin{iobox}{Input}
 5 7
 \end{iobox}
 \end{minipage}
 \hfill
 \begin{minipage}[t]{0.48\textwidth}
-\begin{iobox}{Output mẫu}
+\begin{iobox}{Output}
 12
 \end{iobox}
 \end{minipage}
@@ -54,26 +56,26 @@ Về cơ bản thì lập trình nó chỉ biểu thị suy nghĩ của mình th
 \begin{problembox}{Bài toán: Tính tổng dãy số}
 Cho số nguyên dương $n$ và một dãy gồm $n$ số nguyên $a_1, a_2, ..., a_n$. Hãy tính và in ra tổng của $n$ số đó.
 
-\textbf{Đầu vào (Input):} 
+\textbf{Input:} 
 \begin{itemize}
     \item Dòng đầu tiên chứa số nguyên dương $n$ ($1 \le n \le 10^5$).
     \item Dòng thứ hai chứa $n$ số nguyên $a_1, a_2, ..., a_n$ ($|a_i| \le 10^9$).
 \end{itemize}
 
-\textbf{Đầu ra (Output):} In ra một số nguyên duy nhất là tổng của $n$ số đã nhập.
+\textbf{Output:} In ra một số nguyên duy nhất là tổng của $n$ số đã nhập.
 \end{problembox}
 
 \vspace{0.5cm}
 
 \begin{minipage}[t]{0.48\textwidth}
-\begin{iobox}{Input mẫu}
+\begin{iobox}{Input}
 3
 1 2 3
 \end{iobox}
 \end{minipage}
 \hfill
 \begin{minipage}[t]{0.48\textwidth}
-\begin{iobox}{Output mẫu}
+\begin{iobox}{Output}
 6
 \end{iobox}
 \end{minipage}
@@ -97,9 +99,9 @@ int main() {
 }
 \end{codebox}
 
-Có một thứ quan trọng mà bạn cần phải biết là thời gian. Mỗi phép tính máy tính thực hiện đều mất thời gian, và một giây máy tính phổ thông chạy được khoảng 3e8 phép tính. 
-Giả sử như bài toàn tính tổng các sô từ 1 đến n, với n = 1e9. Nếu bạn chỉ sử dụng vòng for cho i chạy từ 1 đến 1e9, thì máy tính mất khoảng 1e9 phép tính. 
-Sẽ chạy quá thời gian cho phép là 1 giây. Nhưng với công thức 1 + 2 + .. + n = n*(n+1)/2 thì máy tính chỉ mất 1 phép tính. Cho nên bạn phải khôn khéo trong việc giải bài toán. 
+Có một thứ quan trọng mà bạn cần phải biết là thời gian. Mỗi phép tính máy tính thực hiện đều mất thời gian, và một giây máy tính phổ thông chạy được khoảng $3 \cdot 10^8$ phép tính. 
+Giả sử như bài toán tính tổng các số từ $1$ đến $n$, với $n = 10^9$. Nếu bạn chỉ sử dụng vòng for cho $i$ chạy từ $1$ đến $10^9$, thì máy tính mất khoảng $10^9$ phép tính. 
+Sẽ chạy quá thời gian cho phép là 1 giây. Nhưng với công thức $1 + 2 + \dots + n = \frac{n(n+1)}{2}$ thì máy tính chỉ mất 1 phép tính. Cho nên bạn phải khôn khéo trong việc giải bài toán. 
 
 Sau khi nắm được những thứ cơ bản trên bạn có thể bắt đầu luyện tập qua link:
 \url{https://lqdoj.edu.vn/problems/?order=-user_count}

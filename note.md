@@ -4,26 +4,29 @@
 
 ## Format Chuẩn (LaTeX Snippet)
 
-Khi tạo một bài toán mới, hãy sử dụng cấu trúc `tcolorbox` và `minipage` đã được định nghĩa sẵn trong `preamble.tex`. Cấu trúc bắt buộc như sau:
+Khi tạo một bài toán mới, hãy sử dụng cấu trúc `tcolorbox` đã được định nghĩa sẵn trong `preamble.tex`. Cấu trúc bắt buộc như sau:
 
 ```latex
 \begin{problembox}{Tên bài toán: [Thay tên vào đây]}
 [Viết mô tả đề bài toán vào đây...]
 
-\textbf{Đầu vào (Input):} [Mô tả dữ liệu nhập...]
+\textbf{Đầu vào (Input):} \\
+- Dòng 1: [Mô tả...] \\
+- Dòng 2: [Mô tả...]
 
-\textbf{Đầu ra (Output):} [Mô tả dữ liệu xuất...]
+\textbf{Đầu ra (Output):} \\
+[Mô tả dữ liệu xuất...]
 \end{problembox}
 
 \vspace{0.5cm}
 
-\begin{minipage}[t]{0.48\textwidth}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
 \begin{iobox}{Input mẫu}
 [Dữ liệu Input]
 \end{iobox}
 \end{minipage}
 \hfill
-\begin{minipage}[t]{0.48\textwidth}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
 \begin{iobox}{Output mẫu}
 [Dữ liệu Output]
 \end{iobox}
@@ -47,7 +50,8 @@ int main() {
 
 **Ghi chú thêm cho AI:**
 - Không tự ý thay đổi tên các môi trường (`problembox`, `iobox`, `codebox`).
-- Giữ nguyên khoảng cách `\vspace{0.5cm}` và cấu trúc chia cột `\begin{minipage}`.
+- Giữ nguyên cấu trúc chia cột (`minipage`) cho Input/Output mẫu.
+- `iobox` đã được nâng cấp thành `tcblisting`, do đó mọi dữ liệu bên trong sẽ giữ nguyên định dạng xuống dòng, không bị dính chữ.
 - Luôn sử dụng ngôn ngữ C++ làm mặc định cho phần `codebox` trừ khi User yêu cầu ngôn ngữ khác.
 
 ## Quy tắc quan trọng nhất (Strict Rule)

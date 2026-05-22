@@ -1,0 +1,12 @@
+\phantomsection
+\addcontentsline{toc}{section}{Độ phức tạp thuật toán}
+\section*{Độ phức tạp thuật toán}
+
+Các khái niệm như $O(n)$, $O(n^2)$, là những thứ để mô tả chung chung về thời gian chạy của thuật toán. Nếu số phép tính của bạn là $2n$, hay $3n$, hay $10n$ thì độ phức tạp sẽ là $O(n)$. 
+Mặc dù $2n$, $3n$ khác $n$ nhưng họ vẫn gọi chung là $O(n)$. Họ đánh đổi sự chính xác về phép tính để thuận tiện cho cách gọi. Nhưng đôi lúc bạn cần cực kì chú ý đến sự đánh đổi đó, còn đa phần là không ảnh hưởng. 
+Khi có 2 vòng for lồng nhau, kiểu vòng for thứ nhất là \texttt{for i from 1 to n}, còn vòng for thứ hai là \texttt{for j from i to n} thì số phép tính khoảng là $n^2/2$, nhưng ta vẫn gọi là $O(n^2)$ để thuận tiện. 
+Ta chỉ cần quan tâm đến những thứ ảnh hưởng nhiều phép tính nhất để xét độ phức tạp. Ví dụ nếu bạn for 3 vòng lồng nhau, rồi đoạn code ở dưới lại for thêm 2 vòng lồng nhau, thì bạn chỉ cần quan tâm đến 3 vòng for đầu tiên để xét độ phức tạp về thời gian. 
+
+Trên thực tế, ta rất hay đoán được độ phức tạp của bài toán dựa vào giới hạn, kiểu như $n = 2 \cdot 10^5, 5 \cdot 10^5$ thì độ phức tạp là $O(n \log n)$ còn $n = 2 \cdot 10^6$ thì ta cần hay $O(n)$. 
+Đôi khi ta nhìn vào giới hạn đoán được độ phức tạp, rồi từ đó lại suy ngược ra cách làm, kiểu ban đầu ta biết được rằng làm với độ phức tạp như vậy sẽ có lời giải, nên ta cố nghĩ theo hướng đó. 
+Còn về kỹ năng nhìn, giới hạn mà ra được độ phức tạp thì nó là kĩ năng cần sự tư duy, kinh nghiệm. Tốt nhất bạn nên tự hiểu, nó không hề khó. Quan trọng nhất là bạn phải có tư duy 

@@ -1,0 +1,100 @@
+\phantomsection
+\addcontentsline{toc}{section}{Segment Tree }
+\section*{Segment Tree }
+
+Segment Tree là một cấu trúc dữ liệu mạnh mẽ giúp lưu trữ và truy vấn thông tin trên các đoạn của một mảng. Nó hỗ trợ cập nhật phần tử (hoặc đoạn) và trả lời các truy vấn như tìm tổng, giá trị lớn nhất/nhỏ nhất trên đoạn với độ phức tạp $O(\log N)$.
+
+\begin{problembox}{Bài toán: Range Maximum Query với cập nhật}
+Cho một mảng $A$ gồm $N$ số nguyên. Có $Q$ truy vấn thuộc hai loại:
+- Loại 1: Gán $A_i = v$.
+- Loại 2: Tìm giá trị lớn nhất trong đoạn từ chỉ số $L$ đến $R$.
+
+\textbf{Input:} \\
+- Dòng 1: Chứa hai số nguyên $N$ và $Q$ ($1 \le N, Q \le 10^5$). \\
+- Dòng 2: Chứa $N$ số nguyên $A_1, A_2, ..., A_N$ ($|A_i| \le 10^9$). \\
+- $Q$ dòng tiếp theo: Mỗi dòng mô tả truy vấn. Nếu là "1 $i$ $v$", gán $A_i = v$. Nếu là "2 $L$ $R$", tìm MAX đoạn $[L, R]$.
+
+\textbf{Output:} \\
+- Với mỗi truy vấn loại 2, in ra giá trị lớn nhất tìm được trên một dòng.
+\end{problembox}
+
+\vspace{0.5cm}
+
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Input}
+5 3
+1 3 5 2 4
+2 1 3
+1 2 6
+2 1 3
+\end{iobox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Output}
+5
+6
+\end{iobox}
+\end{minipage}
+
+\vspace{0.5cm}
+
+Bạn tự tìm cách hiểu cái này đi nhé. Bạn lên vnoi wiki đọc để dễ nhìn hình dung hơn. 
+
+\begin{codebox}{Code mẫu Segment Tree (C++)}
+#include <bits/stdc++.h>
+using namespace std;
+#define int long long 
+#define mid ((l+r)/2)
+#define left id<<1
+#define right id<<1|1
+
+const int INF = -1e18;
+#define maxn 200009 
+int n, nq ; 
+int a [maxn] ; 
+int T [maxn*4] ; 
+
+void build(int id, int l, int r) {
+    if ( l == r ) 
+    {
+        T [id] = a [l] ; 
+        return ; 
+    }
+    build(left,l,mid);
+    build(right,mid+1,r); 
+    T [id] = max(T[left],T[right]); 
+}
+
+void update(int id, int l, int r, int pos, int w) {
+    if ( l > pos || r < pos ) return ; 
+    if (l == r) 
+    {
+        T [id] = w ; 
+        return ;
+    } 
+    update(left,l,mid,pos,w);
+    update(right,mid+1,r,pos,w); 
+    T [id] = max(T[left],T[right]); 
+}
+
+int get(int id, int l, int r, int u, int v) {
+    if ( l > v || r < u ) return -INF ; 
+    if ( u <= l && r <= v ) return T [id] ; 
+    return max(get(left,l,mid,u,v),get(right,mid+1,r,u,v));
+}
+
+signed main() {
+    cin >> n >> nq ; 
+    for ( int i = 1 ; i <= n ; i ++ ) cin >> a [i] ; 
+    build(1,1,n); 
+    while ( nq -- ) 
+    { 
+        int type , u , v ; 
+        cin >> type >> u >> v ;
+        if ( type == 1 ) update(1,1,n,u,v); 
+        else cout << get(1,1,n,u,v) << "\n" ;
+    } 
+    return 0;
+}
+\end{codebox}

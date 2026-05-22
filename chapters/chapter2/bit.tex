@@ -1,0 +1,72 @@
+\phantomsection
+\addcontentsline{toc}{section}{Binary Indexed Tree (Fenwick Tree)}
+\section*{Binary Indexed Tree (Fenwick Tree)}
+
+Binary Indexed Tree (BIT) hay Fenwick Tree là một cấu trúc dữ liệu cho phép tính toán tổng (hoặc một số phép toán khác có tính chất kết hợp và nghịch đảo) trên một đoạn của mảng và cập nhật giá trị của một phần tử trong mảng. Cả hai thao tác đều thực hiện với độ phức tạp $O(\log N)$.
+
+\begin{problembox}{Bài toán: Tính tổng mảng và cập nhật}
+Cho mảng $A$ gồm $N$ số nguyên. Cần thực hiện $Q$ truy vấn thuộc một trong hai loại:
+- Loại 1: Cập nhật tăng giá trị $A_i$ lên $v$.
+- Loại 2: Tính tổng các phần tử trong đoạn từ chỉ số $L$ đến $R$.
+
+\textbf{Input:} \\
+- Dòng 1: Chứa hai số nguyên $N$ và $Q$ ($1 \le N, Q \le 10^5$). \\
+- Dòng 2: Chứa $N$ số nguyên $A_1, A_2, ..., A_N$ ($|A_i| \le 10^9$). \\
+- $Q$ dòng tiếp theo: Mỗi dòng chứa ba số nguyên mô tả truy vấn. Nếu số đầu tiên là 1, tiếp theo là $i$ và $v$. Nếu số đầu tiên là 2, tiếp theo là $L$ và $R$.
+
+\textbf{Output:} \\
+- Với mỗi truy vấn loại 2, in ra tổng của đoạn $[L, R]$ trên một dòng.
+\end{problembox}
+
+\vspace{0.5cm}
+
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Input}
+5 4
+1 2 3 4 5
+2 2 4
+1 3 2
+2 2 4
+2 1 5
+\end{iobox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Output}
+9
+11
+17
+\end{iobox}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\begin{codebox}{Code mẫu (C++)}
+#include <bits/stdc++.h>
+using namespace std;
+
+int n,nq ; 
+int a [maxn] , bit [maxn] ; 
+
+void update(int x, int w) {
+    while (x <= n) bit[x] += w , x += (x&-x) ; 
+}
+
+int get(int x) {
+   int res = 0 ; 
+   while (x) res += bit[x] , x -= (x&-x) ; 
+   return res ; 
+}
+
+signed main() {
+    cin >> n >> nq;
+    for ( int i = 1 ; i <= n ; i ++ ) cin >> a[i] , update(i,a[i]) ; 
+    while (nq--) {
+        int type , l , r ; 
+        cin >> type >> l >> r ; 
+        if ( type == 1 ) update(l,r) ; 
+        else cout << get(r)-get(l-1) << "\n" ; 
+    }
+    return 0;
+}
+\end{codebox}

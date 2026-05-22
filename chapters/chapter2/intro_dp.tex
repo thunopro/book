@@ -1,5 +1,6 @@
-\section*{Giới thiệu về Quy hoạch động}
+\phantomsection
 \addcontentsline{toc}{section}{Giới thiệu về Quy hoạch động}
+\section*{Giới thiệu về Quy hoạch động}
 
 Theo mình thì không có một khái niệm, định nghĩa cụ thể nào về quy hoạch động. Bạn không cần phải hiểu định nghĩa nó là gì, đơn giản là cứ bắt đầu học thôi, dần dần sẽ hiểu nhiều điều. 
 Quy hoạch động với mình đơn giản là đặt một cái gì đó là một cái gì đó giống như bài toán gọi của toán, gọi x là số lớn nhất kiểu kiểu đó. Dần dần đi vào các bài tập, làm nhiều bạn sẽ hiểu quy hoạch động là gì 
@@ -8,10 +9,24 @@ Mở đầu, mình sẽ giới thiệu bài tính số fib thứ n.
 \begin{problembox}{Bài toán mở đầu: Dãy số Fibonacci}
 Cho số nguyên dương $n$. Hãy in ra số Fibonacci thứ $n$. Kết quả có thể rất lớn nên hãy in ra phần dư khi chia cho $10^9 + 7$.
 
-\textbf{Đầu vào (Input):} Một dòng duy nhất chứa số nguyên $n$ ($1 \le n \le 10^6$).
+\textbf{Input:} Một dòng duy nhất chứa số nguyên $n$ ($1 \le n \le 10^6$).
 
-\textbf{Đầu ra (Output):} In ra số nguyên duy nhất là kết quả bài toán.
+\textbf{Output:} In ra số nguyên duy nhất là kết quả bài toán.
 \end{problembox}
+
+\vspace{0.5cm}
+
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Input}
+5
+\end{iobox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Output}
+5
+\end{iobox}
+\end{minipage}
 
 \vspace{0.5cm}
 
@@ -49,26 +64,24 @@ Ban đầu, có một chú ếch đang ngồi ở hòn đá thứ nhất và ch�
 \end{itemize}
 Bạn hãy giúp chú ếch tìm chi phí tối thiểu để nhảy từ hòn đá thứ nhất đến hòn đá thứ $N$ nhé.
 
-\textbf{Input:}
-\begin{itemize}
-    \item Dòng đầu tiên chứa số nguyên dương $N$ ($2 \le N \le 10^5$).
-    \item Dòng thứ hai gồm $N$ số nguyên $h_i$ ($1 \le i \le N, 1 \le h_i \le 10^4$).
-\end{itemize}
+\textbf{Input:} \\
+- Dòng 1: Chứa số nguyên dương $N$ ($2 \le N \le 10^5$). \\
+- Dòng 2: Chứa $N$ số nguyên $h_i$ ($1 \le i \le N, 1 \le h_i \le 10^4$).
 
 \textbf{Output:} In ra một số nguyên duy nhất là chi phí ít nhất.
 \end{problembox}
 
 \vspace{0.5cm}
 
-\begin{minipage}[t]{0.48\textwidth}
-\begin{iobox}{Input mẫu 1}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Input 1}
 4
 10 30 40 20
 \end{iobox}
 \end{minipage}
 \hfill
-\begin{minipage}[t]{0.48\textwidth}
-\begin{iobox}{Output mẫu 1}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Output 1}
 30
 \end{iobox}
 \end{minipage}
@@ -108,26 +121,24 @@ $dp[i] = min(dp[i-1] + |h[i] - h[i-1]|, dp[i-2] + |h[i] - h[i-2]|)$
 Cho một dãy số nguyên gồm $N$ phần tử $A_1, A_2, ..., A_N$. Hãy tìm độ dài của dãy con tăng đơn điệu dài nhất của dãy này.
 Một dãy con $A_{i_1}, A_{i_2}, ..., A_{i_k}$ được gọi là tăng đơn điệu nếu thỏa mãn $i_1 < i_2 < ... < i_k$ và $A_{i_1} < A_{i_2} < ... < A_{i_k}$.
 
-\textbf{Input:}
-\begin{itemize}
-    \item Dòng 1 gồm 1 số nguyên là $N$ ($1 \le N \le 1000$).
-    \item Dòng thứ 2 ghi $N$ số nguyên $A_1, A_2, ..., A_N$ ($1 \le A_i \le 10000$).
-\end{itemize}
+\textbf{Input:} \\
+- Dòng 1: Chứa số nguyên dương $N$ ($1 \le N \le 1000$). \\
+- Dòng 2: Chứa $N$ số nguyên $A_1, A_2, ..., A_N$ ($1 \le A_i \le 10000$).
 
 \textbf{Output:} In ra một số nguyên duy nhất là độ dài của dãy con tăng dài nhất.
 \end{problembox}
 
 \vspace{0.5cm}
 
-\begin{minipage}[t]{0.48\textwidth}
-\begin{iobox}{Input mẫu}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Input}
 6
 1 2 5 4 6 2
 \end{iobox}
 \end{minipage}
 \hfill
-\begin{minipage}[t]{0.48\textwidth}
-\begin{iobox}{Output mẫu}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Output}
 4
 \end{iobox}
 \end{minipage}

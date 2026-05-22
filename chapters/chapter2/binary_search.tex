@@ -1,5 +1,6 @@
-\section*{ Chặt nhị phân }
+\phantomsection
 \addcontentsline{toc}{section}{Chặt nhị phân}
+\section*{ Chặt nhị phân }
 
 Chặt nhị phân là một thuật toán tối ưu, bài toán phát biểu của nó có dạng như sau: xét trên một dãy đã được sắp xếp tăng dần, tìm vị trí đầu tiên của dãy mà $\ge x$.
 
@@ -28,7 +29,7 @@ int main() {
 \end{codebox}
 
 \textbf{Lưu ý:} Trong C++, bạn có thể sử dụng hàm có sẵn là \texttt{lower\_bound} để thực hiện nhanh công việc này, 
-\begin{codebox}{Code mẫu Chặt nhị phân sử dụng lower_bound}
+\begin{codebox}{Code mẫu Chặt nhị phân sử dụng lower\_bound}
     int pos = lower_bound(a+1,a+n+1,x)-a;
 \end{codebox}
 
@@ -49,14 +50,14 @@ Có $N$ cái chuồng bò nằm trên một đường thẳng tại các vị tr
 \vspace{0.5cm}
 
 \begin{minipage}[t]{0.48\textwidth}
-\begin{iobox}{Input mẫu}
+\begin{iobox}{Input}
 5 3
 1 2 8 4 9
 \end{iobox}
 \end{minipage}
 \hfill
 \begin{minipage}[t]{0.48\textwidth}
-\begin{iobox}{Output mẫu}
+\begin{iobox}{Output}
 3
 \end{iobox}
 \end{minipage}
@@ -97,7 +98,6 @@ int main() {
     return 0;
 }
 
-Kĩ thuật chặt nhị phân rất cơ bản, nhưng ứng dụng của nó trong môn lập trình là rất lớn, nó dạy chúng ta tư duy tối ưu thuật toán.
 \end{codebox}
 
-Sau đây là link các bài tập liên quan. 
+Kĩ thuật chặt nhị phân rất cơ bản, nhưng ứng dụng của nó trong môn lập trình là rất lớn, nó dạy chúng ta tư duy tối ưu thuật toán.

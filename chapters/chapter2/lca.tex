@@ -1,0 +1,102 @@
+\phantomsection
+\addcontentsline{toc}{section}{LCA - Tổ tiên chung gần nhất}
+\section*{ LCA - Tổ tiên chung gần nhất }
+
+LCA (Lowest Common Ancestor) của hai đỉnh $u$ và $v$ trên một cây là đỉnh sâu nhất vừa là tổ tiên của $u$, vừa là tổ tiên của $v$. Nếu bạn chưa làm quen với khái niệm cây, tổ tiên, đồ thị cạnh là gì thì bạn hãy tìm hiểu nhé. 
+
+\begin{problembox}{Bài toán: Tìm tổ tiên chung gần nhất (LCA)}
+Cho một cây có gốc tại đỉnh 1 gồm $N$ đỉnh. Có $Q$ truy vấn, mỗi truy vấn yêu cầu tìm tổ tiên chung gần nhất (LCA) của hai đỉnh $u$ và $v$.
+
+\textbf{Input:} \\
+- Dòng 1: Chứa hai số nguyên $N$ và $Q$ ($1 \le N, Q \le 10^5$). \\
+- $N-1$ dòng tiếp theo: Mỗi dòng chứa hai số nguyên $u, v$ mô tả một cạnh của cây. \\
+- $Q$ dòng cuối: Mỗi dòng chứa hai số nguyên $u$ và $v$ là một truy vấn.
+
+
+\textbf{Output:} \\
+Với mỗi truy vấn, in ra một số nguyên duy nhất là chỉ số của đỉnh LCA tìm được.
+\end{problembox}
+
+\vspace{0.5cm}
+
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Input}
+5 2
+1 2
+1 3
+3 4
+3 5
+2 4
+\end{iobox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Output}
+3
+1
+\end{iobox}
+\end{minipage}
+
+\vspace{0.5cm}
+
+Để tìm Lca trong thời gian nhắn, ta làm cũng tương tự bài RMQ, vẫn là sử dụng ý tưởng $2^i$. 
+Đặt par[i][j] là tổ tiên xa thứ $2^i$ của i, nếu $i$ không có tổ tiên xa thứ $2^i$ thì $par[i][j] = 0$. 
+Ta có công thức quan hệ như sau : 
+\begin{equation}
+    par[i][j] = par[par[i][j-1]][j-1]
+\end{equation}
+
+Với cái mảng này ta có thể nhảy lên một cách nhanh chóng theo code mẫu ở dưới, bạn cố gắng đặt câu hỏi và suy nghĩ mọi vấn đề nhé. 
+
+\begin{codebox}{Code mẫu LCA}
+#include <bits/stdc++.h>
+using namespace std;
+
+#define maxn 20009
+const int LOG = 18 ; 
+
+int n , nq ; 
+vector<int> adjList[maxn];
+int par[maxn][LOG];
+int dep[maxn];
+
+void dfs ( int u ) 
+{
+    for ( auto v : adjList [u] ) 
+    {
+        if ( v == par [u][0] ) continue ; 
+        dep [v] = dep [u] + 1 ; 
+        par [v][0] = u ; 
+        for ( int i = 1 ; i <= LOG ; i ++ ) par [v][i] = par[par[v][i-1]][i-1] ;
+        dfs (v) ;   
+    }
+}
+int lca(int u, int v) {
+    if ( dep [u] < dep [v] ) swap (u,v) ; 
+    int h = dep [u] - dep [v] ; 
+    for ( int i = LOG ; i >= 0 ; i -- ) if ( h >> i & 1 ) u = par [u][i] ; 
+    if ( u == v ) return u ; 
+    for ( int i = LOG ; i >= 0 ; i -- ) if ( par [u][i] != par [v][i] ) 
+    {
+        u = par [u][i] ; 
+        v = par [v][i] ; 
+    }
+    return par [u][0] ; 
+}
+int main () 
+{
+    ios::sync_with_stdio(0) ; cin.tie(0) ; 
+    cin >> n >> nq ; 
+    for ( int i = 1 ; i < n ; i ++ ) 
+    {
+        int u , v ; cin >> u >> v ; 
+        adjList [u] . pb (v) , adjList [v] . pb (u) ; 
+    }
+    dfs (1) ; 
+    while ( nq -- ) 
+    {
+        int u , v ; cin >> u >> v ; 
+        cout << lca(u,v) << "\n" ; 
+    }   
+}
+\end{codebox}
