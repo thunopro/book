@@ -1,0 +1,159 @@
+\phantomsection
+\addcontentsline{toc}{section}{Centroid Decomposition (Phân rã trọng tâm)}
+\section*{ Centroid Decomposition (Phân rã trọng tâm) }
+
+Centroid (Trọng tâm) của một cây là một đỉnh mà nếu ta xóa nó đi, các cây con tạo thành đều có kích thước không vượt quá một nửa kích thước của cây ban đầu ($N/2$). Một cây luôn có ít nhất 1 và nhiều nhất 2 centroid. Kỹ thuật Centroid Decomposition (Phân rã trọng tâm) sử dụng tính chất này để chia để trị trên cây, giúp giải quyết hiệu quả các bài toán đếm số lượng đường đi hoặc truy vấn khoảng cách với độ phức tạp $O(N \log N)$.
+
+\begin{problembox}{Bài toán: Đếm số lượng đường đi có độ dài $K$}
+Cho một cây gồm $N$ đỉnh. Hãy đếm số lượng đường đi đơn trên cây có độ dài chính xác bằng $K$ (độ dài đường đi tính bằng số lượng cạnh).
+
+\textbf{Input:} \\
+- Dòng 1: Hai số nguyên $N$ và $K$ ($1 \le N \le 2 \cdot 10^5, 1 \le K \le N$). \\
+- $N-1$ dòng tiếp theo: Mỗi dòng chứa hai số nguyên $u, v$ mô tả một cạnh kết nối giữa $u$ và $v$.
+
+\textbf{Output:} \\
+- In ra một số nguyên duy nhất là số lượng đường đi có độ dài bằng $K$.
+\end{problembox}
+
+\vspace{0.5cm}
+
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Input}
+5 2
+1 2
+2 3
+3 4
+3 5
+\end{iobox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Output}
+4
+\end{iobox}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\textit{Giải thích ví dụ:} 
+Có 4 đường đi độ dài chính xác bằng 2 cạnh là: (1, 3), (2, 4), (2, 5) và (4, 5).
+
+Dưới đây là mã nguồn C++ mẫu để giải quyết bài toán này sử dụng Centroid Decomposition. Tư tưởng chính là chọn một Centroid, đếm số đường đi đi qua Centroid đó (bằng cách duyệt DFS lấy khoảng cách kết hợp mảng \texttt{cnt} để lưu số lượng), sau đó xóa bỏ Centroid và lặp lại đệ quy thuật toán trên các cây con còn lại.
+
+\begin{codebox}{Code mẫu thuật toán Centroid Decomposition (C++)}
+#include <bits/stdc++.h>
+#define maxn 200009
+#define pb push_back
+#define fi first
+#define se second
+#define in insert
+#define re exit(0); 
+#define left id<<1
+#define right id<<1|1
+using namespace std;
+ 
+const int mod = 1e9 +7;
+const int INF = INT_MAX;
+const long double pi = 4*atan((long double)1);
+typedef vector<int> vi;
+typedef pair<int, int> pii;
+typedef vector<pii> vii;
+typedef queue<pii> qii;
+
+template <class T> inline T gcd(T a, T b) {if (b) return gcd(b, a % b); else return a;}
+template <class T> inline T lcm(T a, T b) {return a / gcd(a,b) * b;}
+ 
+int n, k; 
+int a[maxn];
+int sz[maxn]; 
+int xd[maxn]; 
+vi adjList[maxn]; 
+int cnt[maxn * 2]; 
+
+// DFS tinh kich thuoc cay con
+int dfs(int u, int par) {
+    sz[u] = 1; 
+    for (auto v : adjList[u]) {
+        if (v != par && xd[v] == 0) { 
+            sz[u] += dfs(v, u);  
+        }
+    }
+    return sz[u]; 
+} 
+
+// Tim centroid cua cay
+int centroid(int u, int p, int n) {
+    for (auto v : adjList[u]) {
+        if (v != p && xd[v] == 0) {
+            if (sz[v] * 2 > n) return centroid(v, u, n); 
+        }
+    }
+    return u; 
+}
+
+long long res; 
+
+// DFS dem so duong di thoa man
+void dfs2(int u, int par, int d) {
+    if (d > k) return; 
+    res += cnt[k - d]; 
+    for (auto v : adjList[u]) {
+        if (v != par && xd[v] == 0) {
+            dfs2(v, u, d + 1); 
+        }
+    }
+}
+
+// DFS update mang cnt
+void add(int u, int par, int d) {
+    if (d == k) res++; 
+    if (d > k) return; 
+    cnt[d]++; 
+    for (auto v : adjList[u]) {
+        if (v != par && xd[v] == 0) {
+            add(v, u, d + 1); 
+        }
+    }
+}
+
+// Xu ly toan bo nhanh cua centroid hien tai
+void solve(int u, int par, int d) {
+    for (auto v : adjList[u]) {
+        if (v != par && xd[v] == 0) {
+            dfs2(v, u, 1); 
+            add(v, u, 1); 
+        }
+    }
+}
+
+// Xay dung centroid tree de qui
+void build(int u, int p) {
+    int n = dfs(u, p); 
+    int c = centroid(u, p, n); 
+    
+    // Reset mang dem cho centroid moi
+    for (int i = 0; i <= n; i++) cnt[i] = 0; 
+    
+    if (k <= n) solve(c, c, 0);
+    xd[c] = 1;  
+    
+    for (auto v : adjList[c]) {
+        if (xd[v]) continue; 
+        build(v, c); 
+    }
+}
+
+int main() {
+    ios_base::sync_with_stdio(0); 
+    cin.tie(0); cout.tie(0); 
+    cin >> n >> k; 
+    for (int i = 1; i < n; i++) {
+        int u, v; cin >> u >> v; 
+        adjList[u].pb(v); 
+        adjList[v].pb(u); 
+    }
+    build(1, 1); 
+    cout << res; 
+    return 0;
+} 
+\end{codebox}

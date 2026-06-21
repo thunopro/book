@@ -1,0 +1,119 @@
+\phantomsection
+\addcontentsline{toc}{section}{Trie (Cây tiền tố)}
+\section*{ Trie (Cây tiền tố) }
+
+Trie (hay còn gọi là cây tiền tố - Prefix Tree) là một cấu trúc dữ liệu dạng cây, được sử dụng rất phổ biến và hiệu quả để lưu trữ một tập hợp các chuỗi ký tự. Khác với các cấu trúc dữ liệu khác phụ thuộc vào số lượng chuỗi, tốc độ truy vấn trên Trie phụ thuộc vào độ dài của chuỗi. 
+Việc này làm cho Trie cực kỳ mạnh mẽ trong các bài toán tìm kiếm tiền tố, kiểm tra chuỗi có tồn tại trong từ điển hay không, và đặc biệt là hệ thống gợi ý từ khóa (Auto-complete).
+
+\begin{problembox}{Bài toán: Gợi ý từ khóa (Auto-complete)}
+Cho $N$ từ khóa được thêm vào hệ thống (chỉ bao gồm các chữ cái tiếng Anh in thường). 
+Có $Q$ truy vấn, mỗi truy vấn cung cấp một chuỗi tiền tố $S$. Yêu cầu in ra tất cả các từ khóa trong hệ thống có tiền tố là $S$, được sắp xếp theo thứ tự từ điển. Nếu không có từ khóa nào thỏa mãn, in ra \texttt{-1}.
+
+\textbf{Input:} \\
+- Dòng 1: Chứa hai số nguyên $N$ và $Q$ ($1 \le N, Q \le 10^5$). \\
+- $N$ dòng tiếp theo: Mỗi dòng chứa một từ khóa (độ dài không quá $100$). \\
+- $Q$ dòng tiếp theo: Mỗi dòng chứa một chuỗi $S$ để truy vấn (độ dài không quá $100$).
+
+\textbf{Output:} \\
+- Với mỗi truy vấn, in ra các từ khóa thỏa mãn (mỗi từ trên một dòng). Giữa các truy vấn in ra một dòng kẻ ngang \texttt{---} để dễ phân biệt.
+\end{problembox}
+
+\vspace{0.5cm}
+
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Input}
+5 3
+apple
+app
+banana
+hello
+coder
+app
+hello
+xyz
+\end{iobox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Output}
+app
+apple
+---
+hello
+---
+-1
+---
+\end{iobox}
+\end{minipage}
+
+\vspace{0.5cm}
+
+Trong lập trình thi đấu, người ta thường cài đặt Trie bằng mảng 2 chiều kết hợp với thuật toán Duyệt theo chiều sâu (DFS) để duyệt qua tất cả các từ khóa. Dưới đây là code mẫu:
+
+\begin{codebox}{Code mẫu Trie \& DFS (C++)}
+#include <bits/stdc++.h>
+using namespace std;
+
+#define maxn 200006
+int trie[maxn][26]; 
+int cnt[maxn]; 
+int num_node = 0; 
+
+void add(string s) {
+    int root = 0;
+    for (char c : s) {
+        int id = c - 'a';
+        if (trie[root][id] == 0) {
+            trie[root][id] = ++num_node;
+        }
+        root = trie[root][id];
+    }
+    cnt[root]++; 
+}
+
+// DFS de tim tat ca cac tu bat dau tu node u
+void dfs(int u, string current_word) {
+    if (cnt[u] > 0) {
+        cout << current_word << "\n";
+    }
+    for (int i = 0; i < 26; i++) {
+        if (trie[u][i] != 0) {
+            dfs(trie[u][i], current_word + char('a' + i));
+        }
+    }
+}
+
+void suggest(string s) {
+    int root = 0;
+    for (char c : s) {
+        int id = c - 'a';
+        if (trie[root][id] == 0) {
+            cout << "-1\n";
+            return;
+        }
+        root = trie[root][id];
+    }
+    // Da di den node cuoi cung cua tien to, bat dau DFS
+    dfs(root, s);
+}
+
+int main() {
+    ios_base::sync_with_stdio(0); cin.tie(0); cout.tie(0);
+    int n, q;
+    cin >> n >> q;
+    for (int i = 0; i < n; i++) {
+        string s; 
+        cin >> s;
+        add(s);
+    }
+    while (q--) {
+        string s; 
+        cin >> s;
+        suggest(s);
+        cout << "---\n";
+    }
+    return 0;
+}
+\end{codebox}
+
+Bài toán liệt kê tất cả các chuỗi bằng DFS trên cây Trie hoạt động cực kì hiệu quả và còn đảm bảo các chuỗi được in ra theo đúng thứ tự từ điển do vòng lặp duyệt từ \texttt{'a'} đến \texttt{'z'}.

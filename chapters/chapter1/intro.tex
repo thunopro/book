@@ -1,108 +1,17 @@
 \phantomsection
 \addcontentsline{toc}{section}{Giới thiệu}
 \section*{Giới thiệu}
-Link video : URL ..... 
-Bạn có thể  coi lập trình thi đấu là lập trình, sau này mình sẽ gọi tắt là lập trình. Lập trình thi đấu là hiểu đơn giản, là một cuộc thi đấu, nhiều người thi với nhau, xem ai giải được nhiều điểm hơn. 
-Thông thường một bài lập trình thi đấu gồm 2 phần cơ bản là đề bài và input, output. 
-Là với mỗi bài, bạn phải lập trình ra một cái code, khi nhập input của đề vào, thì output nhận được phải giống output của đề bài. 
 
-Dưới đây là một ví dụ kinh điển nhất về một bài toán lập trình cơ bản:
+Với mình thì lập trình thi đấu, nó là giải toán nhưng trên máy tính, sử dụng những dòng code để làm. Đơn giản là bạn chỉ cần diễn đạt cái suy nghĩ của bạn thành những dòng code. 
+Ví dụ như, bạn muốn kiểm tra một số n có là số nguyên tố hay không, bạn phải kiểm tra xem nó có đúng 2 ước là nó và chính nó hay không, bạn sẽ kiểm tra xem nó có chia hết cho số nào khác không. 
+Thông thường bạn sẽ tính bằng đầu, bạn sẽ kiểm tra các số từ 2 đến n-1 có số nào mà n chia hết hay không. Quá trình này bạn sẽ tự thực hiện bằng đầu. Nhưng với máy tính bạn có thể tận dụng khả năng tính toán của máy tính, để làm việc đó.
+Khi bạn làm toán, ngoài việc bạn có biết làm bài đó hay không, thì thời gian bạn làm cũng rất quan trọng. Giả sử một đề thi bạn có 90p để làm, thì với lập trình thi đấu bạn có khoảng 1s để tính ra đáp án. 
+Để làm cho máy tính làm nhanh, thì bạn phải là người thiết kế thuật toán chạy ít bước.
+Tiếp tục vẫn là ví dụ kiểm tra n có phải số nguyên tố không. Nếu bạn kiểm tra lần lượt các số từ 2 đến n-1, thì máy tính sẽ thực hiện khoảng n phép tính. 
+Nhưng bạn nhân ra rằng nếu n có ước khác 1 và n, thì n sẽ tồn tại ít nhất một ước nhỏ hơn căn n ( chứng minh dành cho bạn đọc ). Nên bạn chỉ cần kiểm tra các sô từ 2 đến căn n. Số phép tính khoảng căn n. Nhanh hơn so với thực hiện n phép tính. 
+Đó là hình dung về việc lập trình thi đấu. 
 
-\begin{problembox}{Bài toán cơ bản: Tính tổng A + B}
-Cho hai số nguyên dương $A$ và $B$. Hãy tính và in ra tổng của hai số đó.
-
-\textbf{Input:} Một dòng duy nhất chứa hai số nguyên dương $A$ và $B$ ($1 \le A, B \le 10^9$), cách nhau bởi một khoảng trắng.
-
-\textbf{Output:} In ra một số nguyên duy nhất là kết quả của phép tính $A + B$.
-\end{problembox}
-
-\vspace{0.5cm}
-
-\begin{minipage}[t]{0.48\textwidth}
-\begin{iobox}{Input}
-5 7
-\end{iobox}
-\end{minipage}
-\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\begin{iobox}{Output}
-12
-\end{iobox}
-\end{minipage}
-
-\vspace{0.5cm}
-
-Và đây là đoạn code mẫu (bằng ngôn ngữ C++) để giải quyết bài toán trên :
-
-\begin{codebox}{Code mẫu (C++)}
-#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int A,B; 
-    cin >> A >> B;
-    cout << A + B;
-}
-\end{codebox}
-
-Ngôn ngữ được sử dụng để làm bài trên là C++, để hiểu đơn giản cin là để nhập 2 số A và B vào, cout là để in kết quả ra màn hình. 
-
-
-Đề lập trình được, ta cần một nơi để lập trình, mình lúc bắt đầu học thích sử dụng devC++ 5.11 hơn vì dễ dùng. 
-Các bạn có thể lên mạng tải, và code lại đoạn code trên là chạy ổn ngay. Khi chạy được chương trình đầu tiên thì mọi thứ sẽ trở lên dễ dàng hơn nhiều. 
-
-Về cơ bản thì lập trình nó chỉ biểu thị suy nghĩ của mình thành những dòng code, nó chỉ đặc biệt hơn bình thường là mình có thể cho máy tính làm nhiều phép tính với tư duy về vòng for 
-
-\begin{problembox}{Bài toán: Tính tổng dãy số}
-Cho số nguyên dương $n$ và một dãy gồm $n$ số nguyên $a_1, a_2, ..., a_n$. Hãy tính và in ra tổng của $n$ số đó.
-
-\textbf{Input:} 
-\begin{itemize}
-    \item Dòng đầu tiên chứa số nguyên dương $n$ ($1 \le n \le 10^5$).
-    \item Dòng thứ hai chứa $n$ số nguyên $a_1, a_2, ..., a_n$ ($|a_i| \le 10^9$).
-\end{itemize}
-
-\textbf{Output:} In ra một số nguyên duy nhất là tổng của $n$ số đã nhập.
-\end{problembox}
-
-\vspace{0.5cm}
-
-\begin{minipage}[t]{0.48\textwidth}
-\begin{iobox}{Input}
-3
-1 2 3
-\end{iobox}
-\end{minipage}
-\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\begin{iobox}{Output}
-6
-\end{iobox}
-\end{minipage}
-
-\vspace{0.5cm}
-
-\begin{codebox}{Code mẫu (C++)}
-#include <bits/stdc++.h>
-using namespace std;
-int a[100009] ;
-int main() {
-    int n;
-    cin >> n;
-    int sum = 0; 
-    for ( int i = 1 ; i <= n ; i ++ )
-    {
-        cin >> a[i] ;
-        sum += a[i] ;
-    }
-    cout << sum;
-}
-\end{codebox}
-
-Có một thứ quan trọng mà bạn cần phải biết là thời gian. Mỗi phép tính máy tính thực hiện đều mất thời gian, và một giây máy tính phổ thông chạy được khoảng $3 \cdot 10^8$ phép tính. 
-Giả sử như bài toán tính tổng các số từ $1$ đến $n$, với $n = 10^9$. Nếu bạn chỉ sử dụng vòng for cho $i$ chạy từ $1$ đến $10^9$, thì máy tính mất khoảng $10^9$ phép tính. 
-Sẽ chạy quá thời gian cho phép là 1 giây. Nhưng với công thức $1 + 2 + \dots + n = \frac{n(n+1)}{2}$ thì máy tính chỉ mất 1 phép tính. Cho nên bạn phải khôn khéo trong việc giải bài toán. 
-
-Sau khi nắm được những thứ cơ bản trên bạn có thể bắt đầu luyện tập qua link:
-\url{https://lqdoj.edu.vn/problems/?order=-user_count}
-Theo mình thì bạn làm hết sạch trang đầu là ổn. 
+Lập trình thi đấu nó khác lập trình như thế nào ? Lập trình là quá trình viết các lệnh để máy tính thực hiện các tác vụ cụ thể  (gemini). 
+Còn lập trình thi đấu nó cũng là lập trình, lên nó sẽ có ý nghĩa gần tương tự như trên. Nhưng nó đi vào một việc cụ thể hơn, đó là luyện tập giải quyết các bài tập, rèn khả năng tư duy.
+Theo mình cuộc đời nó cũng là môn toán, ở môn toán ta suy nghĩ các bài tập, nghĩ cách giải quyết nó. Cuộc đời nó cũng tương tự vậy, có nhiều vấn đề ta phải nghĩ cách giải quyết nó. 
+Còn lập trình thi đấu thì nó cũng tương tự như vậy, cũng luyện cho ta kỹ năng giải quyết vấn đề. 

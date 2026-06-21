@@ -1,0 +1,111 @@
+\phantomsection
+\addcontentsline{toc}{section}{Cặp ghép nhị phân (Bipartite Matching)}
+\section*{ Cặp ghép nhị phân (Bipartite Matching) }
+
+Đồ thị hai phía (Bipartite Graph) là một loại đồ thị mà tập hợp các đỉnh có thể chia thành hai tập không giao nhau sao cho mọi cạnh đều chỉ nối một đỉnh từ tập này với một đỉnh từ tập kia. Bài toán tìm cặp ghép cực đại trên đồ thị hai phía (Maximum Bipartite Matching) rất phổ biến trong các bài toán phân công (Assignation Problem).
+
+Một biến thể rất thú vị của bài toán phân công là \textbf{Minimax Bipartite Matching}. Trong đó, mỗi người thực hiện một công việc với một khoảng thời gian khác nhau, và tất cả mọi người làm việc song song. Mục tiêu là tối thiểu hóa thời gian của người hoàn thành muộn nhất. Ta có thể giải quyết bài toán này kết hợp giữa \textbf{Chặt nhị phân kết quả} và thuật toán Cặp ghép nhị phân (điển hình là thuật toán DFS Kuhn).
+
+\begin{problembox}{Bài toán: Phân công công việc (Minimax Bipartite Matching)}
+Cho $N$ người và $N$ công việc. Người thứ $i$ cần $T_{i, j}$ thời gian để hoàn thành công việc $j$. Mỗi người chỉ được phân công đúng một công việc và mỗi công việc chỉ do một người làm. Mọi người bắt đầu làm việc cùng một lúc.
+
+Hãy phân công sao cho tất cả các công việc đều được hoàn thành, và thời gian hoàn thành toàn bộ công việc là sớm nhất có thể (thời gian tính bằng người hoàn thành muộn nhất).
+
+\textbf{Input:} \\
+- Dòng 1: Chứa số nguyên $N$ ($1 \le N \le 500$). \\
+- $N$ dòng tiếp theo: Mỗi dòng chứa $N$ số nguyên, số thứ $j$ trên dòng $i$ là $T_{i, j}$ ($1 \le T_{i,j} \le 10^9$).
+
+\textbf{Output:} \\
+- In ra một số nguyên duy nhất là thời gian hoàn thành sớm nhất.
+\end{problembox}
+
+\vspace{0.5cm}
+
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Input}
+3
+2 5 8
+1 3 3
+4 2 2
+\end{iobox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\begin{iobox}{Output}
+3
+\end{iobox}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\textit{Giải thích ví dụ:} 
+Phân công tối ưu nhất:
+- Người 1 làm công việc 1 (thời gian 2).
+- Người 2 làm công việc 2 (thời gian 3).
+- Người 3 làm công việc 3 (thời gian 2).
+Người hoàn thành muộn nhất mất 3 thời gian. Không có cách phân công nào giúp người muộn nhất hoàn thành sớm hơn 3. Do đó, kết quả là 3.
+
+Dưới đây là cách code thuật toán Kuhn sử dụng DFS, rất ngắn gọn và thông dụng trong thi đấu lập trình CP. Vòng lặp \texttt{binary\_search} giúp chúng ta tìm ra mốc thời gian $X$ nhỏ nhất mà với mốc đó ta vẫn có thể ghép đủ $N$ cặp.
+
+\begin{codebox}{Code mẫu Bipartite Matching \& Binary Search (C++)}
+#include<bits/stdc++.h>
+using namespace std; 
+#define maxn 509
+int n; 
+int t[maxn][maxn];
+int match[maxn]; 
+bool visited[maxn];  
+
+bool dfs(int u, int limit) 
+{
+    for (int v = 1; v <= n; v++) 
+    {
+        if (t[u][v] <= limit && !visited[v]) 
+        {
+            visited[v] = true; 
+            if (match[v] == -1 || dfs(match[v], limit))
+            {
+                match[v] = u; 
+                return true; 
+            }
+        }
+    }
+    return false;
+}
+
+bool check(int limit) 
+{
+    for (int i = 1; i <= n; i++) match[i] = -1; 
+    int cnt = 0; 
+    for (int i = 1; i <= n; i++) 
+    {
+        memset(visited, 0, sizeof visited); 
+        if (dfs(i, limit)) cnt++; 
+    }
+    return cnt == n; 
+}
+
+signed main() 
+{
+    ios_base::sync_with_stdio(0); 
+    cin.tie(0); cout.tie(0); 
+    cin >> n; 
+    for (int i = 1; i <= n; i++) 
+        for (int j = 1; j <= n; j++) cin >> t[i][j]; 
+    
+    int l = 1, r = 1e9; 
+    int res = -1; 
+    while (l <= r) 
+    {
+        if (check(mid)) {
+            res = mid;
+            r = mid - 1; 
+        }
+        else {
+            l = mid + 1; 
+        }
+    }
+    cout << res << "\n";
+    return 0;
+}
+\end{codebox}
